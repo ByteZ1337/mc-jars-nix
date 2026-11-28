@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "local>ByteZ1337/renovate",
+    "local>ByteZ1337/renovate:automerge"
+  ],
+  "customDatasources": {
+    "mojang-mc": {
+      "defaultRegistryUrlTemplate": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+      "transformTemplates": [
+        "{ \"releases\": $map(versions[type = \"release\"], function($v) { { \"version\": $v.id, \"releaseTimestamp\": $v.releaseTime } }) }"
+      ]
+    }
+  },
+  "customManagers": [
+    {
+      "description": "Latest Minecraft release in versions.json",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^versions\\.json$/"
+      ],
+      "matchStrings": [
+        "\"latest\":\\s*\"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "custom.mojang-mc",
+      "depNameTemplate": "minecraft",
+      "versioningTemplate": "loose"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Sync versions.json entries for new Minecraft releases (12h cooldown, daily schedule)",
+      "matchDatasources": [
+        "custom.mojang-mc"
+      ],
+      "schedule": [
+        "at any time"
+      ],
+      "minimumReleaseAge": "12 hours",
+      "automerge": true,
+      "postUpgradeTasks": {
+        "commands": [
+          "run-signed .renovate/update-versions.nu {{{newValue}}}"
+        ],
+        "fileFilters": [
+          "versions.json"
+        ],
+        "executionMode": "update"
+      }
+    }
+  ]
+}
