@@ -1,6 +1,10 @@
 {
-  "latest": "26.3",
+  "latest": "26.4",
   "versions": {
+    "26.4": {
+      "client": "4c2bf9e253762186ec9d85a4583ace96caa2a82e",
+      "server": "61082a6d523bb729ae1e775a0c3c74bdee576c27"
+    },
     "26.3": {
       "client": "e877b6a07acd633fb3bb475002175cec036e7b87",
       "server": "33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c"
